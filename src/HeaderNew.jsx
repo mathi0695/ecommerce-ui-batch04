@@ -1,0 +1,33 @@
+import { AppBar, Button, Menu, MenuItem, Toolbar, Typography } from '@mui/material';
+import AccountBoxIcon from '@mui/icons-material/AccountBox';
+import MenuIcon from '@mui/icons-material/Menu';
+import ShoppingCartIcon from '@mui/icons-material/ShoppingCart';
+
+function Header(){
+    return(
+    <>
+    <AppBar color='#E3D026' position='relative'>
+        <div style={{padding:"10px",display:"flex",justifyContent:"space-between",alignItems:"center"}}>
+        <Typography variant="h4">North Star</Typography>
+        <div style={{display:"flex", gap:"25px"}}> 
+             <Toolbar sx={{ gap: 4 }}>
+        <Button color="inherit" sx={{ fontWeight: 'bold' }}>HOME</Button>
+        <Button color="inherit" sx={{ fontWeight: 'bold' }}>ABOUT US</Button>
+        <Button color="inherit" sx={{ fontWeight: 'bold' }}>CONTACT</Button>
+      </Toolbar>
+
+        </div>
+           <div>
+             <AccountBoxIcon color='primary'/>
+        <MenuIcon color='primary'/>
+        <ShoppingCartIcon/>
+
+           </div>
+           
+        </div>
+    </AppBar>
+
+    </>
+    )
+}
+export default Header
