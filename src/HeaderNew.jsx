@@ -2,6 +2,7 @@ import { AppBar, Button, Menu, MenuItem, Toolbar, Typography } from '@mui/materi
 import AccountBoxIcon from '@mui/icons-material/AccountBox';
 import MenuIcon from '@mui/icons-material/Menu';
 import ShoppingCartIcon from '@mui/icons-material/ShoppingCart';
+import { Link } from 'react-router-dom';
 
 function Header(){
     return(
@@ -11,9 +12,9 @@ function Header(){
         <Typography variant="h4">North Star</Typography>
         <div style={{display:"flex", gap:"25px"}}> 
              <Toolbar sx={{ gap: 4 }}>
-        <Button color="inherit" sx={{ fontWeight: 'bold' }}>HOME</Button>
-        <Button color="inherit" sx={{ fontWeight: 'bold' }}>ABOUT US</Button>
-        <Button color="inherit" sx={{ fontWeight: 'bold' }}>CONTACT</Button>
+        <Button color="inherit" sx={{ fontWeight: 'bold' }}><Link to="/home">HOME</Link></Button>
+        <Button color="inherit" sx={{ fontWeight: 'bold' }}><Link to="/aboutus">ABOUT US</Link></Button>
+        <Button color="inherit" sx={{ fontWeight: 'bold' }}><Link to="/contact">CONTACT</Link></Button>
       </Toolbar>
 
         </div>
