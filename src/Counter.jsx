@@ -1,8 +1,13 @@
 import { useEffect, useState } from "react"
 import counterStyle from "./Counter.module.css"
 import styled from 'styled-components';
-import {Button, CircularProgress} from "@mui/material"
-
+import {createPortal} from "react-dom"
+import {Box, Button, CircularProgress} from "@mui/material"
+import BasicModal from "./Modal";
+function PortalComponent({children}){
+    let portalDiv= document.getElementById("portal")
+    return createPortal(children,portalDiv)
+}
 
 function Counter() {
     
@@ -30,14 +35,15 @@ let [loader,setLoader]=useState(false)
         console.log("component is mounted")
     },[])
 
-    useEffect(()=>{
-        console.log("component is updated")
-        setLoader(true)
-        setTimeout(()=>{
-        setLoader(false)
-        },2000)
+    // useEffect(()=>{
+    //     console.log("component is updated")
+    //     setLoader(true)
+    //     setTimeout(()=>{
+    //     setLoader(false)
+    //     },2000)
 
-    },[count])
+    // },[count])
+   
 
     useEffect(()=>{
         return ()=>{
@@ -45,16 +51,34 @@ let [loader,setLoader]=useState(false)
         }
     },[])
 
+    // if(count==3){
+    //     alert("")
+    // }
+
+   
+
+
+    if(count>3){
+        return new Error("something went wrong")
+    }
+
     return <>
-        <p>this is Counter</p>
-        
+    {/* {count==3?<PortalComponent>
+
+        <div style={{height:"500px"}}>
+            Warning Error Ahead
+        </div>
+    </PortalComponent>:null}
+        <p>this is Counter</p> */}
+
+
+    {count==3?<BasicModal/>:null}        
         <div className={counterStyle.counter}>
             <Button onClick={decrease}>-</Button>
             {loader?<CircularProgress />:<p>{count}</p>}
             
             <Button onClick={increase}>+</Button>
         </div>
-        <Button variant="contained" >Material Button</Button>
     </>
 }
 export default Counter
