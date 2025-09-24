@@ -1,8 +1,7 @@
 import { AppBar, Button, Menu, MenuItem, Toolbar, Typography } from '@mui/material';
-import AccountBoxIcon from '@mui/icons-material/AccountBox';
 import MenuIcon from '@mui/icons-material/Menu';
-import ShoppingCartIcon from '@mui/icons-material/ShoppingCart';
-
+import ShoppingBagIcon from '@mui/icons-material/ShoppingBag';
+import Person2OutlinedIcon from '@mui/icons-material/Person2Outlined';
 function Header(){
     return(
     <>
@@ -17,10 +16,10 @@ function Header(){
       </Toolbar>
 
         </div>
-           <div>
-             <AccountBoxIcon color='primary'/>
+           <div style={{gap:10,display:"flex"}}>
+             <Person2OutlinedIcon color='primary'/>
         <MenuIcon color='primary'/>
-        <ShoppingCartIcon/>
+        <ShoppingBagIcon color='primary' />
 
            </div>
            

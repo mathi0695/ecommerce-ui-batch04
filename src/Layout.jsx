@@ -1,10 +1,10 @@
-import ResponsiveAppBar from "./Header"
+import Footer from "./Footer"
 import Header from "./HeaderNew"
 
 function Layout(){
     return (<>
-    <ResponsiveAppBar/>
     <Header />
+    <Footer/>
     </>)
 }
 export default Layout
