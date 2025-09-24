@@ -2,8 +2,8 @@ import { useEffect, useState } from "react"
 import counterStyle from "./Counter.module.css"
 import styled from 'styled-components';
 import {createPortal} from "react-dom"
-import {Box, Button, CircularProgress} from "@mui/material"
-import BasicModal from "./Modal";
+import {Box, Button, CircularProgress, Modal, Paper, Typography} from "@mui/material"
+import DialogBox from "./DialogBox";
 function PortalComponent({children}){
     let portalDiv= document.getElementById("portal")
     return createPortal(children,portalDiv)
@@ -29,6 +29,10 @@ let [loader,setLoader]=useState(false)
         count = count+1
         setCount(count)
         console.log("counter value changed to ",count)
+
+        if(count==2){
+            setIsOpen(true)
+        }
     }
 
     useEffect(()=>{
@@ -62,6 +66,13 @@ let [loader,setLoader]=useState(false)
         return new Error("something went wrong")
     }
 
+
+    const[isOpen,setIsOpen]=useState(false)
+
+    function closeDialog(){
+       setIsOpen(false)
+    }
+
     return <>
     {/* {count==3?<PortalComponent>
 
@@ -70,15 +81,24 @@ let [loader,setLoader]=useState(false)
         </div>
     </PortalComponent>:null}
         <p>this is Counter</p> */}
-
+     {/* <Modal
+     ></Modal>       */}
 
     {count==3?<BasicModal/>:null}        
         <div className={counterStyle.counter}>
+
             <Button onClick={decrease}>-</Button>
             {loader?<CircularProgress />:<p>{count}</p>}
             
             <Button onClick={increase}>+</Button>
         </div>
+        <Modal open={isOpen}>
+            <Paper style={{position:"absolute",top:"40%",left:"40%",width:"500px",height:"150px"}}>
+
+            <Typography>Warning error ahead donot increase further</Typography>
+            <Button onClick={()=> setIsOpen(false)}>ok</Button>
+            </Paper>
+        </Modal>
     </>
 }
 export default Counter
