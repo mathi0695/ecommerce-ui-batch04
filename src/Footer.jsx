@@ -1,8 +1,7 @@
 import { TextField, Typography } from '@mui/material';
 import Box from '@mui/material/Box';
 import ArrowForwardIosIcon from '@mui/icons-material/ArrowForwardIos';
-import TextareaAutosize from '@mui/material/TextareaAutosize';
-
+import PaymentGateWayImage from './assets/payments.png'
 
 
 function Footer(){
@@ -39,7 +38,7 @@ function Footer(){
             <div style={{display:"flex",flexDirection:"column",marginBottom:"20px"}}> 
                 <Typography variant='overline' style={{fontWeight:'bold',marginBottom:"20px"}}>GET IN THE KNOW</Typography>
                 <div style={{display:"flex"}}>
-              <TextField id="standard-basic" label="Enter email" variant="standard" /><ArrowForwardIosIcon sx={{ fontSize: 20 ,marginTop:2.5}}/>
+              <TextField id="standard-basic" label="Enter email" variant="standard" type='email'/><ArrowForwardIosIcon sx={{ fontSize: 20 ,marginTop:2.5}}/>
 
                 </div>
 
@@ -49,13 +48,13 @@ function Footer(){
              <hr/>
             </div>
             <div>
-                <Box sx={{p:2}}>
+                <Box sx={{p:2,display:"flex",justifyContent:"space-between"}}>
                     <div>
                 <Typography variant='p' style={{display:"block"}}>© 2020 NorthStar eCommerce</Typography>
                 <Typography variant='p'>Privacy PolicyTerms & Conditions</Typography>
                     </div>
                     <div>
-                        {/* <img src={GateWayImage}></img> */}
+                        <img src={PaymentGateWayImage}></img>
                     </div>
 
                 </Box>

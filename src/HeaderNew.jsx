@@ -1,8 +1,20 @@
 import { AppBar, Button, Menu, MenuItem, Toolbar, Typography } from '@mui/material';
 import MenuIcon from '@mui/icons-material/Menu';
-import ShoppingBagIcon from '@mui/icons-material/ShoppingBag';
 import Person2OutlinedIcon from '@mui/icons-material/Person2Outlined';
+import { styled } from '@mui/material/styles';
+import IconButton from '@mui/material/IconButton';
+import Badge, { badgeClasses } from '@mui/material/Badge';
+import ShoppingCartIcon from '@mui/icons-material/ShoppingCartOutlined';
+import Link from '@mui/material/Link';
+
+
 function Header(){
+  const CartBadge = styled(Badge)`
+  & .${badgeClasses.badge} {
+    top: -12px;
+    right: -6px;
+  }
+`;
     return(
     <>
     <AppBar color='#E3D026' position='relative'>
@@ -10,16 +22,19 @@ function Header(){
         <Typography variant="h4">North Star</Typography>
         <div style={{display:"flex", gap:"25px"}}> 
              <Toolbar sx={{ gap: 4 }}>
-        <Button color="inherit" sx={{ fontWeight: 'bold' }}>HOME</Button>
-        <Button color="inherit" sx={{ fontWeight: 'bold' }}>ABOUT US</Button>
-        <Button color="inherit" sx={{ fontWeight: 'bold' }}>CONTACT</Button>
+        <Button color="inherit" sx={{ fontWeight: 'bold' }} component={Link} href="/home"> Home</Button>
+        <Button color="inherit" sx={{ fontWeight: 'bold' }} component={Link} href="/about">ABOUT US</Button>
+        <Button color="inherit" sx={{ fontWeight: 'bold' }} component={Link} href="/contact">Contact</Button>
       </Toolbar>
 
         </div>
-           <div style={{gap:10,display:"flex"}}>
-             <Person2OutlinedIcon color='primary'/>
-        <MenuIcon color='primary'/>
-        <ShoppingBagIcon color='primary' />
+           <div style={{gap:10,display:"flex",alignItems:"center"}}>
+             <Person2OutlinedIcon />
+              <IconButton>
+      <ShoppingCartIcon fontSize="small" />
+      <CartBadge badgeContent={2} color="primary" overlap="circular" />
+    </IconButton>
+        <MenuIcon />
 
            </div>
            
