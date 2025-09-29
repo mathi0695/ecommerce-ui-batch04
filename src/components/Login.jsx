@@ -1,13 +1,17 @@
 import { Box, Button, TextField, Typography } from "@mui/material"
-import { useState } from "react"
+import { useContext, useState } from "react"
+import { LoginContext } from "../context/LoginContext"
 
 function Login({setLogin}){
+
+    const{setUserLoggedin} = useContext(LoginContext)
     const [email,setEmail]=useState()
     const [password,setPassword]=useState()
     function handleLogin(){
         // send to backend
         if(email=="admin" && password=="admin"){
-            setLogin(true)
+            setUserLoggedin(true)
+            localStorage.setItem("isLoggedin",true)
         }else{
             alert("wrong credentials")
         }

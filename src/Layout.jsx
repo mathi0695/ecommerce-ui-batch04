@@ -9,10 +9,16 @@ import { ErrorBoundary } from "react-error-boundary"
 import ProductDetail from "./components/ProductDetail"
 import Shop from "./components/Shop"
 import Login from "./components/Login"
+import { useContext } from "react"
+import { LoginContext } from "./context/LoginContext"
 
 
 function Layout(){
-    return (<>
+
+    const {isUserLoggedin} = useContext(LoginContext)
+    return (
+    isUserLoggedin?
+    <>
     <Header />
     <div>
         <Routes>
@@ -31,6 +37,6 @@ function Layout(){
 
        
     </div>
-    </>)
+    </>:<Login/>)
 }
 export default Layout

@@ -3,8 +3,14 @@ import AccountBoxIcon from '@mui/icons-material/AccountBox';
 import MenuIcon from '@mui/icons-material/Menu';
 import ShoppingCartIcon from '@mui/icons-material/ShoppingCart';
 import { Link } from 'react-router-dom';
+import LogoutIcon from '@mui/icons-material/Logout';
+import { useContext } from 'react';
+import { LoginContext } from './context/LoginContext';
 
 function Header(){
+
+    const {setUserLoggedin}=useContext(LoginContext)
+
     return(
     <>
     <AppBar color='#E3D026' position='relative'>
@@ -19,6 +25,10 @@ function Header(){
 
         </div>
            <div>
+            <LogoutIcon onClick={()=>{
+              setUserLoggedin(false)
+              localStorage.setItem("isLoggedin",false)
+              }}/>
              <AccountBoxIcon color='primary'/>
         <MenuIcon color='primary'/>
         <ShoppingCartIcon/>

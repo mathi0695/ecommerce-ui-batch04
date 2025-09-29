@@ -1,15 +1,18 @@
-import { useEffect, useState } from "react"
+import { useContext, useEffect, useState } from "react"
 import counterStyle from "./Counter.module.css"
 import styled from 'styled-components';
 import {createPortal} from "react-dom"
 import {Box, Button, CircularProgress, Modal, Paper, Typography} from "@mui/material"
 import DialogBox from "./DialogBox";
+import { LoginContext } from "./context/LoginContext";
 function PortalComponent({children}){
     let portalDiv= document.getElementById("portal")
     return createPortal(children,portalDiv)
 }
 
 function Counter() {
+
+    const {isUserLoggedin} = useContext(LoginContext)
     
     const Amazon = styled.button`
     color:yellow;
@@ -74,6 +77,8 @@ let [loader,setLoader]=useState(false)
     }
 
     return <>
+
+    {isUserLoggedin?<Typography>Welcome User</Typography>:""}
     {/* {count==3?<PortalComponent>
 
         <div style={{height:"500px"}}>
