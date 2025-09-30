@@ -29,12 +29,22 @@ function Header(){
 
         </div>
            <div style={{gap:10,display:"flex",alignItems:"center"}}>
-             <Person2OutlinedIcon />
-              <IconButton>
+
+            <IconButton>
+    <Person2OutlinedIcon fontSize='small' />
+
+    </IconButton>
+             {/* <Person2OutlinedIcon /> */}
+    <IconButton>
       <ShoppingCartIcon fontSize="small" />
       <CartBadge badgeContent={2} color="primary" overlap="circular" />
     </IconButton>
-        <MenuIcon />
+
+  <IconButton>
+    <MenuIcon fontSize='small' />
+
+    </IconButton>
+        {/* <MenuIcon /> */}
 
            </div>
            

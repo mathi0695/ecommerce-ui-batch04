@@ -42,12 +42,25 @@ function Counter() {
         setOpen(false)
 
     }
+    function Timer() {
+  const [count, setCount] = React.useState(0);
+
+  React.useEffect(() => {
+    const timer = setInterval(() => setCount(c => c + 1), 1000);
+    return () => clearInterval(timer); // cleanup
+  }, []);
+
+  return <p>Seconds passed: {count}</p>;
+}
   
 
     
 
     if(count> 5){
         isSpin =true
+    }
+    if(count>3){
+      return new Error
     }
     // if(count>10){
     //     setOpen(true)
@@ -58,9 +71,9 @@ function Counter() {
         {isSpin? <h4>{count}</h4> : <CircularProgress color="inherit" />}
         <Button variant="contained" onClick={increase}>+</Button>
         </div>
-        <p>Number Visible only if the number is Above !</p>
+        <p>Number Visible only if the number is Above 5!</p>
         <Button variant="contained" onClick={()=>setOpen(true)}>Click To Open Dialog</Button>
-
+    <Timer></Timer>
         <Modal
   open={isOpen}
 //   onClose={handleClose}
