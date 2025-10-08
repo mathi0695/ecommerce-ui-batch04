@@ -4,12 +4,16 @@ import './index.css'
 import App from './App.jsx'
 import { BrowserRouter } from 'react-router-dom'
 import { LoginProvider } from './context/LoginContext.jsx'
+import { Provider } from 'react-redux'
+import CounterStore from './redux/store.jsx'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <BrowserRouter>
-    
+    <Provider store={CounterStore}>
       <App />
+
+    </Provider>
     </BrowserRouter>
    
   </StrictMode>,

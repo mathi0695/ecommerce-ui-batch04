@@ -12,6 +12,7 @@ import Layout from './Layout'
 import { ErrorBoundary } from 'react-error-boundary'
 import Login from './components/Login'
 import { LoginProvider } from './context/LoginContext'
+import { CartContextProvider } from './context/CartContext'
 
 function FallbackComponent (){
     return(<>404 please try later</>)
@@ -23,7 +24,9 @@ return(
 <>
  <ErrorBoundary FallbackComponent={FallbackComponent}>
     <LoginProvider>
+        <CartContextProvider>
         <Layout/>
+        </CartContextProvider>
     </LoginProvider>
    
  </ErrorBoundary>

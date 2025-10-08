@@ -1,15 +1,20 @@
-import { AppBar, Button, Menu, MenuItem, Toolbar, Typography } from '@mui/material';
+import { AppBar, Badge, Button, Menu, MenuItem, Toolbar, Typography } from '@mui/material';
 import AccountBoxIcon from '@mui/icons-material/AccountBox';
 import MenuIcon from '@mui/icons-material/Menu';
 import ShoppingCartIcon from '@mui/icons-material/ShoppingCart';
 import { Link } from 'react-router-dom';
 import LogoutIcon from '@mui/icons-material/Logout';
-import { useContext } from 'react';
+import { useContext, useState } from 'react';
 import { LoginContext } from './context/LoginContext';
+import { CartContext, CartContextProvider } from './context/CartContext';
 
 function Header(){
 
     const {setUserLoggedin}=useContext(LoginContext)
+
+
+    const {count}=useContext(CartContext)
+
 
     return(
     <>
@@ -25,13 +30,19 @@ function Header(){
 
         </div>
            <div>
+             <Badge badgeContent={count} color="primary">
+        <ShoppingCartIcon/>
+        </Badge>
+{/*         
             <LogoutIcon onClick={()=>{
               setUserLoggedin(false)
               localStorage.setItem("isLoggedin",false)
               }}/>
              <AccountBoxIcon color='primary'/>
-        <MenuIcon color='primary'/>
-        <ShoppingCartIcon/>
+        <MenuIcon color='primary'/> */}
+
+       
+
 
            </div>
            

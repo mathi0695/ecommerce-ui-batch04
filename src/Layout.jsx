@@ -24,7 +24,7 @@ function Layout(){
         <Routes>
             
                 <Route path="/home" element={<Home/>}>
-                    <Route path="shop" element={<Shop/>}></Route>
+                    {/* <Route path="shop" element={<Shop/>}></Route> */}
                 </Route>
                 <Route path="/aboutus" element={<AboutUs/>}></Route>
                 <Route path="/contact" element={<Contact/>}></Route>

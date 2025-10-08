@@ -5,6 +5,10 @@ import {createPortal} from "react-dom"
 import {Box, Button, CircularProgress, Modal, Paper, Typography} from "@mui/material"
 import DialogBox from "./DialogBox";
 import { LoginContext } from "./context/LoginContext";
+import { CartContext } from "./context/CartContext";
+import {useDispatch, useSelector} from "react-redux"
+import { increase, decrease } from "./redux/reducer";
+
 function PortalComponent({children}){
     let portalDiv= document.getElementById("portal")
     return createPortal(children,portalDiv)
@@ -19,23 +23,20 @@ function Counter() {
     background-color:green
     `
 
-    let[count,setCount]=useState(0)
+    // let {count,setCount}=useContext(CartContext)
+
+    const count = useSelector(store=>store.counter.count)
+
+    const dispatch = useDispatch()
+   
 
 let [loader,setLoader]=useState(false)
-    function decrease(){
-        count = count-1
-        setCount(count)
-        console.log("counter value changed to ",count)
+    function decreaseHandler(){
+        dispatch(decrease())
     }
 
-    function increase(){
-        count = count+1
-        setCount(count)
-        console.log("counter value changed to ",count)
-
-        if(count==2){
-            setIsOpen(true)
-        }
+    function increaseHandler(){
+        dispatch(increase())
     }
 
     useEffect(()=>{
@@ -65,9 +66,6 @@ let [loader,setLoader]=useState(false)
    
 
 
-    if(count>3){
-        return new Error("something went wrong")
-    }
 
 
     const[isOpen,setIsOpen]=useState(false)
@@ -92,10 +90,10 @@ let [loader,setLoader]=useState(false)
     {count==3?<BasicModal/>:null}        
         <div className={counterStyle.counter}>
 
-            <Button onClick={decrease}>-</Button>
+            <Button onClick={decreaseHandler}>-</Button>
             {loader?<CircularProgress />:<p>{count}</p>}
             
-            <Button onClick={increase}>+</Button>
+            <Button onClick={increaseHandler}>+</Button>
         </div>
         <Modal open={isOpen}>
             <Paper style={{position:"absolute",top:"40%",left:"40%",width:"500px",height:"150px"}}>
