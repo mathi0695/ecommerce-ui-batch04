@@ -1,9 +1,11 @@
-import { useState } from "react"
+import { useState} from "react"
 import counterStyle from "./Counter.module.css"
 import styled from 'styled-components';
 import {Box, Button, Modal, Typography} from "@mui/material"
 import CircularProgress from '@mui/material/CircularProgress';
 import * as React from 'react';
+import { CartContext } from "./context/CartContext";
+import { useContext } from "react";
 
 
 
@@ -22,8 +24,9 @@ function Counter() {
     color:yellow;
     background-color:green
     `
-    const[isOpen,setOpen]=React.useState(false)
-    let[count,setCount]=useState(0)
+    const[isOpen,setOpen]=React.useState(false)  
+    // let {count}=useState(1)
+    let {count,setCount}=useContext(CartContext)
     let isSpin =false
 
     function decrease(){
@@ -56,12 +59,12 @@ function Counter() {
 
     
 
-    if(count> 5){
+    if(count< 10){
         isSpin =true
     }
-    if(count>3){
-      return new Error
-    }
+    // if(count>3){
+    //   return new Error
+    // }
     // if(count>10){
     //     setOpen(true)
     // }
@@ -71,7 +74,7 @@ function Counter() {
         {isSpin? <h4>{count}</h4> : <CircularProgress color="inherit" />}
         <Button variant="contained" onClick={increase}>+</Button>
         </div>
-        <p>Number Visible only if the number is Above 5!</p>
+        <p>Loading will Visible after 10!</p>
         <Button variant="contained" onClick={()=>setOpen(true)}>Click To Open Dialog</Button>
     <Timer></Timer>
         <Modal

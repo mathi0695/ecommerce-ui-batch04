@@ -4,6 +4,7 @@ import Footer from "./Footer"
 import Header from "./HeaderNew"
 import Home from "./Home"
 import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
+import { CartProvider } from "./context/CartContext";
 
 
 function errorComponent(){
@@ -17,7 +18,8 @@ function errorComponent(){
 function Layout(){
 
     return (<>
-    <div style={{display:"flex",flexDirection:"column",minHeight:"100dvh"}}>
+    <CartProvider>
+           <div style={{display:"flex",flexDirection:"column",minHeight:"100dvh"}}>
 
           
     <Header />
@@ -30,6 +32,9 @@ function Layout(){
     </div>
     <Footer/>
     </div>
+
+    </CartProvider>
+ 
     
     </>)
 }

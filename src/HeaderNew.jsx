@@ -6,6 +6,8 @@ import IconButton from '@mui/material/IconButton';
 import Badge, { badgeClasses } from '@mui/material/Badge';
 import ShoppingCartIcon from '@mui/icons-material/ShoppingCartOutlined';
 import Link from '@mui/material/Link';
+import { useContext } from 'react';
+import { CartContext } from './context/CartContext';
 
 
 function Header(){
@@ -15,6 +17,7 @@ function Header(){
     right: -6px;
   }
 `;
+let {count} = useContext(CartContext) 
     return(
     <>
     <AppBar color='#E3D026' position='relative'>
@@ -37,7 +40,7 @@ function Header(){
              {/* <Person2OutlinedIcon /> */}
     <IconButton>
       <ShoppingCartIcon fontSize="small" />
-      <CartBadge badgeContent={2} color="primary" overlap="circular" />
+      <CartBadge badgeContent={count} color="primary" overlap="circular" />
     </IconButton>
 
   <IconButton>
