@@ -39,7 +39,7 @@ let {count} = useContext(CartContext)
 
     </IconButton>
              {/* <Person2OutlinedIcon /> */}
-    <IconButton>
+    <IconButton component={Link} href="/checkout">
       <ShoppingCartIcon fontSize="small" />
       <CartBadge badgeContent={count} color="primary" overlap="circular" />
     </IconButton>

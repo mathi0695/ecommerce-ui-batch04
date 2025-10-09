@@ -1,4 +1,5 @@
 import About from "./About";
+import Checkout from "./Checkout";
 import Contact from "./Contact";
 import Counter from "./Counter";
 import Home from "./Home"
@@ -17,6 +18,7 @@ function Content(){
         <Route path="/contact" element={<Contact/>} />
         <Route path="/product" element={<ProductOverView/>} />
         <Route path="/counter" element={<Counter/>} />
+        <Route path="checkout" element={<Checkout/>}/>
 
 </Routes>
 
