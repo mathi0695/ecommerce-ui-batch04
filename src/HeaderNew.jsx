@@ -8,6 +8,7 @@ import ShoppingCartIcon from '@mui/icons-material/ShoppingCartOutlined';
 import Link from '@mui/material/Link';
 import { useContext } from 'react';
 import { CartContext } from './context/CartContext';
+import LogoutIcon from '@mui/icons-material/Logout';
 
 
 function Header(){
@@ -45,6 +46,10 @@ let {count} = useContext(CartContext)
 
   <IconButton>
     <MenuIcon fontSize='small' />
+
+    </IconButton>
+    <IconButton onClick={()=>localStorage.setItem("userLoginState",false)}>
+    <LogoutIcon fontSize='small' />
 
     </IconButton>
         {/* <MenuIcon /> */}

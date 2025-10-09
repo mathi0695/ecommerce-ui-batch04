@@ -1,5 +1,5 @@
 import { Visibility, VisibilityOff } from "@mui/icons-material";
-import { Box, FormControl, FormHelperText, IconButton, InputAdornment, InputLabel, OutlinedInput } from "@mui/material";
+import { Box, FormControl, IconButton, InputAdornment, InputLabel, OutlinedInput } from "@mui/material";
 import { useContext, useState } from "react";
 import Button from '@mui/material/Button';
 import { LoginContext } from "./context/LoginProvider";
@@ -10,13 +10,17 @@ const [showPassword, setShowPassword] = useState(false);
 const [password,setPasswaord]=useState('')
 const [username,setUserName]=useState('')
 // const isUserLoggedIn=useContext(LoginContext)
+
+    const {isUserLoggedIn,updateLoginState}=useContext(LoginContext)
+
   const handleClickShowPassword = () => setShowPassword((show) => !show);
 
   function handleClick(){
 
-     if((password == 'admin' && username == "admin") ){
-    setLogin(true)
-
+  if((password == 'admin' && username == "admin") ){
+  setLogin(true)
+  updateLoginState(true)
+  localStorage.setItem("userLoginState",true)
   }
 
   }

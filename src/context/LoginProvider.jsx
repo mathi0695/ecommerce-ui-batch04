@@ -7,7 +7,7 @@ export const LoginProvider=({children})=>{
     const [isUserLoggedIn,updateLoginState]=useState(false)
 
     return(
-        <LoginContext.Provider value={{isUserLoggedIn}}>
+        <LoginContext.Provider value={{isUserLoggedIn,updateLoginState}}>
             {children}
         </LoginContext.Provider>
     )

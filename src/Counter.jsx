@@ -6,7 +6,8 @@ import CircularProgress from '@mui/material/CircularProgress';
 import * as React from 'react';
 import { CartContext } from "./context/CartContext";
 import { useContext } from "react";
-
+import { useDispatch, useSelector } from "react-redux";
+import { decrease, increase } from "./redux/reducer";
 
 
 function Counter() {
@@ -26,20 +27,26 @@ function Counter() {
     `
     const[isOpen,setOpen]=React.useState(false)  
     // let {count}=useState(1)
-    let {count,setCount}=useContext(CartContext)
+    // let {count,setCount}=useContext(CartContext)
+    const count = useSelector(store=>store.counter.count)
+    const dispatch =useDispatch()
+    console.log("count",count)
     let isSpin =false
 
-    function decrease(){
-        count = count-1
-        setCount(count)
-        console.log("counter value changed to ",count)
+    function decreaseHandler(){
+        // count = count-1
+        // setCount(count)
+        // console.log("counter value changed to ",count)
+        dispatch(decrease())
     }
 
-    function increase(){
-        count = count+1
+    function increaseHandler(){
+        // count = count+1
 
-        setCount(count)
-        console.log("counter value changed to ",count)
+        // setCount(count)
+        // console.log("counter value changed to ",count)
+        dispatch(increase())
+        
     }
     function handleClose(){
         setOpen(false)
@@ -70,11 +77,12 @@ function Counter() {
     // }
     return <>
        <div style={{display:"flex",justifyContent:"space-between",margin:"20px"}}>
-        <Button variant="contained" onClick={decrease}>-</Button>
+        <Button variant="contained" onClick={decreaseHandler}>-</Button>
         {isSpin? <h4>{count}</h4> : <CircularProgress color="inherit" />}
-        <Button variant="contained" onClick={increase}>+</Button>
+        <Button variant="contained" onClick={increaseHandler}>+</Button>
         </div>
         <p>Loading will Visible after 10!</p>
+        <Typography variant="h4">The Value is {count}</Typography>
         <Button variant="contained" onClick={()=>setOpen(true)}>Click To Open Dialog</Button>
     <Timer></Timer>
         <Modal
