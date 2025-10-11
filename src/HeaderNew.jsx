@@ -9,6 +9,7 @@ import Link from '@mui/material/Link';
 import { useContext } from 'react';
 import { CartContext } from './context/CartContext';
 import LogoutIcon from '@mui/icons-material/Logout';
+import { useSelector } from 'react-redux';
 
 
 function Header(){
@@ -18,6 +19,7 @@ function Header(){
     right: -6px;
   }
 `;
+const cartCount =useSelector(store=>store.cartData.cartCount)
 let {count} = useContext(CartContext) 
     return(
     <>
@@ -41,7 +43,7 @@ let {count} = useContext(CartContext)
              {/* <Person2OutlinedIcon /> */}
     <IconButton component={Link} href="/checkout">
       <ShoppingCartIcon fontSize="small" />
-      <CartBadge badgeContent={count} color="primary" overlap="circular" />
+      <CartBadge badgeContent={cartCount} color="primary" overlap="circular" />
     </IconButton>
 
   <IconButton>

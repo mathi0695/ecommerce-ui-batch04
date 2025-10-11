@@ -1,5 +1,5 @@
 import { Box, Breadcrumbs, Button, InputLabel, Link, MenuItem, Rating, Select, Tab, Tabs, Typography } from '@mui/material'
-import ProductImage from './assets/product-1.png'
+import ProductImage from '../assets/product-1.png'
 import * as React from 'react';
 import PropTypes from 'prop-types';
 

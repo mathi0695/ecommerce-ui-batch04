@@ -4,8 +4,9 @@ import './index.css'
 import App from './App.jsx'
 import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
 import { LoginProvider } from './context/LoginProvider.jsx';
-import counterStore from './redux/store.jsx';
+import counterStore from './redux/counter/store.jsx';
 import { Provider } from 'react-redux';
+import cartStore from './redux/cart/store.jsx';
 
 
 createRoot(document.getElementById('root')).render(
@@ -13,7 +14,9 @@ createRoot(document.getElementById('root')).render(
         <BrowserRouter>
         <LoginProvider>
             <Provider store ={counterStore}>
+              <Provider store={cartStore}>
               <App />
+              </Provider>
             </Provider>
         </LoginProvider>
         </BrowserRouter>

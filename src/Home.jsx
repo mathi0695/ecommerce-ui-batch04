@@ -1,6 +1,6 @@
 
 import HomeImage from './assets/Hero.png'
-import ProductList from './ProductList'
+import ProductList from './components/ProductList'
 import PlainWhiteShirt from './assets/item_one.png'
 import DenimJacket from './assets/item_two.png'
 import BlackPoloShirt from './assets/item_three.png'

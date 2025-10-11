@@ -7,7 +7,7 @@ import * as React from 'react';
 import { CartContext } from "./context/CartContext";
 import { useContext } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { decrease, increase } from "./redux/reducer";
+import { decrease, increase } from "./redux/counter/reducer";
 
 
 function Counter() {
@@ -30,7 +30,7 @@ function Counter() {
     // let {count,setCount}=useContext(CartContext)
     const count = useSelector(store=>store.counter.count)
     const dispatch =useDispatch()
-    console.log("count",count)
+    // console.log("count",count)
     let isSpin =false
 
     function decreaseHandler(){

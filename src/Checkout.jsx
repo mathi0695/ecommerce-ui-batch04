@@ -1,18 +1,36 @@
 import { Breadcrumbs, Typography,Table, TableBody, TableCell, TableRow, IconButton, Button } from "@mui/material"
 import { Link } from  '@mui/material'
 import CloseIcon from '@mui/icons-material/Close';
+import { useSelector } from "react-redux";
 
 function Checkout(){
+  const cartData = useSelector(store=>store.cartData.productDetails)
+console.log("Cart Data",cartData)
+  let cartList =[
+    {
+      title:"Plain White Shirt",
+      price:59.00,
+      quantity:1,
+    },
+    {
+      title:"Outcast T Shirt",
+      price:79.00,
+      quantity:8,
+    },
 
-    function ListCartItem(){
+  ]
+const subtotal = cartList.reduce((acc, item) => {
+  return acc + item.price * item.quantity;
+}, 0);
+    function ListCartItem({cartList}){
         return(
             <>
        <TableRow>
       <TableCell><IconButton><CloseIcon/></IconButton></TableCell>
-      <TableCell><Typography>Plain White Shirt</Typography></TableCell>
-      <TableCell><Typography>$ 59.00</Typography></TableCell>
-      <TableCell><Typography variant="span" sx={{border:"solid gray 2px",padding:"10px",margin:"10px"}}>1</Typography></TableCell>
-      <TableCell><Typography>$ 59.00</Typography></TableCell>
+      <TableCell><Typography>{cartList.title}</Typography></TableCell>
+      <TableCell><Typography>$ {cartList.price}</Typography></TableCell>
+      <TableCell><Typography variant="span" sx={{border:"solid gray 2px",padding:"10px",margin:"10px"}}>{cartList.quantity}</Typography></TableCell>
+      <TableCell><Typography>$ {cartList.price * cartList.quantity}</Typography></TableCell>
     </TableRow>
             </>
         )
@@ -71,8 +89,11 @@ function Checkout(){
       <TableCell><Typography>Quantity</Typography></TableCell>
       <TableCell><Typography>Total</Typography></TableCell>
     </TableRow> */}
-    <ListCartItem/>
-    <ListCartItem/>
+    {/* <ListCartItem cartList={cartList}/>
+    <ListCartItem cartList={cartList}/> */}
+    {cartList.map((item)=>{
+      return <ListCartItem cartList={item}/>
+    })}
 
   </TableBody>
 </Table>
@@ -82,7 +103,7 @@ function Checkout(){
   <TableBody>
     <TableRow>
       <TableCell><Typography variant="body2" sx={{color:"gray"}}>Subtotal</Typography></TableCell>
-      <TableCell><Typography variant="overline" >$ 59.00</Typography></TableCell>
+      <TableCell><Typography variant="overline" >${subtotal.toFixed(2)}</Typography></TableCell>
     </TableRow>
      <TableRow>
       <TableCell><Typography variant="body2" sx={{color:"gray"}}>Shipping Free</Typography></TableCell>
@@ -90,7 +111,7 @@ function Checkout(){
     </TableRow>
      <TableRow>
       <TableCell><Typography variant="body2" sx={{fontWeight: "bold"}} >Total</Typography></TableCell>
-      <TableCell><Typography variant="overline"  >$ 59.00</Typography></TableCell>
+      <TableCell><Typography variant="overline"  >${subtotal.toFixed(2)}</Typography></TableCell>
     </TableRow>
   </TableBody>
 </Table>
