@@ -1,20 +1,17 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
+import { useContext, useState } from 'react'
 import './App.css'
-import Third, { Second } from './First'
-import AmazonButton from './Button'
-import Counter from './Counter'
-import Product from './Product'
-import ProductBox from './ProductBox'
-import TemporaryDrawer from './Drawer'
 import Layout from './Layout'
-
+import LoginForm from './LoginForm'
+import { LoginContext } from './context/LoginProvider'
 function App() {
-
+    const {isUserLoggedIn}=useContext(LoginContext)
+    const userState = localStorage.getItem("userLoginState")
+    // console.log("userState",userState)
+    // console.log("State",isUserLoggedIn)
+    const [isLoggedIn,setLogin]=useState(false)
 return(
 <>
-<Layout/>
+{userState?<Layout/>:<LoginForm setLogin={setLogin}/>}
 </>
 )
 }
