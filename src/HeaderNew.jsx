@@ -31,7 +31,10 @@ function Header(){
         </div>
            <div>
              <Badge badgeContent={count} color="primary">
-        <ShoppingCartIcon/>
+              <Link to="/cart">
+                 <ShoppingCartIcon/>
+                 </Link>
+     
         </Badge>
 {/*         
             <LogoutIcon onClick={()=>{

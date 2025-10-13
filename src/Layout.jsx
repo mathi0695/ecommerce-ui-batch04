@@ -11,6 +11,7 @@ import Shop from "./components/Shop"
 import Login from "./components/Login"
 import { useContext } from "react"
 import { LoginContext } from "./context/LoginContext"
+import Cart from "./pages/Cart"
 
 
 function Layout(){
@@ -28,6 +29,7 @@ function Layout(){
                 </Route>
                 <Route path="/aboutus" element={<AboutUs/>}></Route>
                 <Route path="/contact" element={<Contact/>}></Route>
+               <Route path="/cart" element={<Cart/>}></Route> 
                 <Route path="/counter" element={
                         <Counter/>
                     }></Route>
