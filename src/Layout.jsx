@@ -9,9 +9,19 @@ import { ErrorBoundary } from "react-error-boundary"
 import ProductDetail from "./components/ProductDetail"
 import Shop from "./components/Shop"
 import Login from "./components/Login"
-import { useContext } from "react"
+import React, { Suspense, useContext } from "react"
 import { LoginContext } from "./context/LoginContext"
 import Cart from "./pages/Cart"
+import Admin from "./components/Contact"
+
+const HomeLazy = React.lazy(()=>{
+   return new Promise((resolve)=>{
+    setTimeout(()=>{
+        resolve(import('./components/Home'))
+    },1000)
+        
+    })
+})
 
 
 function Layout(){
@@ -24,11 +34,17 @@ function Layout(){
     <div>
         <Routes>
             
-                <Route path="/home" element={<Home/>}>
+                <Route path="/home" element={
+                    <>
+                    <Suspense fallback={<div>home page is loading</div>}>
+                    <HomeLazy/>
+                    </Suspense>
+                    </>
+                }>
                     {/* <Route path="shop" element={<Shop/>}></Route> */}
                 </Route>
                 <Route path="/aboutus" element={<AboutUs/>}></Route>
-                <Route path="/contact" element={<Contact/>}></Route>
+                <Route path="/admin" element={<Admin/>}></Route>
                <Route path="/cart" element={<Cart/>}></Route> 
                 <Route path="/counter" element={
                         <Counter/>

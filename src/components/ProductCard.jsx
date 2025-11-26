@@ -14,12 +14,12 @@ function handleCartAddition (){
         <CardMedia
         component="img"
         alt="product image"
-        image={product.image}
+        image={product.image_url}
       />
         <CardContent>
 
             <Typography>
-               {product.title}
+               {product.name}
             </Typography>
             <Typography>
                {product.price}

@@ -1,41 +1,37 @@
+import { useEffect, useState } from "react";
 import ProductCard from "./ProductCard";
 
-function ProductList(){
+function ProductList() {
+  const [productList, setProductList] = useState([]);
 
-    //TODO go to database fetch all the data and set it in state
+  useEffect(() => {
+    getDataFromDatabase();
+  }, []);
 
-    let product1 = {
-        image:"https://m.media-amazon.com/images/I/41UC0ARSbRL._SY300_SX300_QL70_FMwebp_.jpg",
-        title:"Samsung galaxy",
-        price:10000
-    }
+  async function getDataFromDatabase() {
+    const response = await fetch("http://localhost:3000/product/getAllProducts");
+    const data = await response.json();
+    setProductList(data);
+  }
 
-
-    let product2={
-        image:"https://m.media-amazon.com/images/I/31A-AWx8PLL._SX342_SY445_QL70_FMwebp_.jpg",
-        title:"iphone 17",
-        price:100000
-    }
-      let product3={
-        image:"https://m.media-amazon.com/images/I/31A-AWx8PLL._SX342_SY445_QL70_FMwebp_.jpg",
-        title:"iphone 17",
-        price:100000
-    }
-
-    let productList = [product1,product2,product3,product3,product3,product3]
-
-    return(
+  return (
     <>
-    <div style={{display:"grid",gridTemplateColumns:"repeat(4,1fr)",maxWidth:"1300px",margin:"auto"}}>
-
-        {productList.map((item)=>{
-            return(<ProductCard product={item}/>)
-        })}
-        
-        
-    </div>
-    
-
-    </>)
+      <div
+        style={{
+          display: "grid",
+          gridTemplateColumns: "repeat(auto-fill, minmax(260px, 1fr))",
+          gap: "24px",
+          maxWidth: "1300px",
+          padding: "30px 20px",
+          margin: "0 auto",
+        }}
+      >
+        {productList.map((item, index) => (
+          <ProductCard key={index} product={item} />
+        ))}
+      </div>
+    </>
+  );
 }
+
 export default ProductList;

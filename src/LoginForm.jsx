@@ -10,6 +10,7 @@ function LoginForm() {
   const handleSubmit = (e) => {
     e.preventDefault(); // stop page reload
     alert(`Username: ${username}, Password: ${password}`);
+    
   };
 
   return (

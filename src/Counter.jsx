@@ -1,4 +1,4 @@
-import { useContext, useEffect, useState } from "react"
+import React, { useCallback, useContext, useEffect, useMemo, useState } from "react"
 import counterStyle from "./Counter.module.css"
 import styled from 'styled-components';
 import {createPortal} from "react-dom"
@@ -8,12 +8,18 @@ import { LoginContext } from "./context/LoginContext";
 import { CartContext } from "./context/CartContext";
 import {useDispatch, useSelector} from "react-redux"
 import { increase, decrease } from "./redux/reducer";
+import IncrementButton from "./IncrementButton";
 
 function PortalComponent({children}){
     let portalDiv= document.getElementById("portal")
     return createPortal(children,portalDiv)
 }
 
+
+const WelcomeUser=React.memo(({userName})=>{
+    console.log("username component rendered")
+    return (<Typography>Welcome {userName}</Typography>)
+})
 function Counter() {
 
     const {isUserLoggedin} = useContext(LoginContext)
@@ -22,10 +28,17 @@ function Counter() {
     color:yellow;
     background-color:green
     `
+        const count = useSelector(store=>store.counter.count)
+
 
     // let {count,setCount}=useContext(CartContext)
 
-    const count = useSelector(store=>store.counter.count)
+    const multiplyby2=useMemo(()=>{
+        console.log("multiplication called")
+        return count*2
+    },[count])
+
+    let [multipleValue, setMultipleValue] = useState(0)
 
     const dispatch = useDispatch()
    
@@ -35,9 +48,9 @@ let [loader,setLoader]=useState(false)
         dispatch(decrease())
     }
 
-    function increaseHandler(){
+    const increment =useCallback(function increaseHandler(){
         dispatch(increase())
-    }
+    },[])
 
     useEffect(()=>{
         console.log("component is mounted")
@@ -64,7 +77,7 @@ let [loader,setLoader]=useState(false)
     // }
 
    
-
+    let a=0;
 
 
 
@@ -74,9 +87,15 @@ let [loader,setLoader]=useState(false)
        setIsOpen(false)
     }
 
+    function handleClick(){
+        let multpliedValue = multiplyby2
+        setMultipleValue(multpliedValue)
+
+    }
+
     return <>
 
-    {isUserLoggedin?<Typography>Welcome User</Typography>:""}
+    {isUserLoggedin?<WelcomeUser userName="mathiarasan"/>:""}
     {/* {count==3?<PortalComponent>
 
         <div style={{height:"500px"}}>
@@ -87,13 +106,17 @@ let [loader,setLoader]=useState(false)
      {/* <Modal
      ></Modal>       */}
 
+
+
     {count==3?<BasicModal/>:null}        
         <div className={counterStyle.counter}>
 
             <Button onClick={decreaseHandler}>-</Button>
             {loader?<CircularProgress />:<p>{count}</p>}
             
-            <Button onClick={increaseHandler}>+</Button>
+            <IncrementButton handler={increment}></IncrementButton>
+            <Typography>Multiple of 2: {multipleValue}</Typography>
+            <Button variant="contained" onClick={handleClick}>Multiply</Button>
         </div>
         <Modal open={isOpen}>
             <Paper style={{position:"absolute",top:"40%",left:"40%",width:"500px",height:"150px"}}>

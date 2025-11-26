@@ -25,7 +25,7 @@ function Header(){
              <Toolbar sx={{ gap: 4 }}>
         <Button color="inherit" sx={{ fontWeight: 'bold' }}><Link to="/home">HOME</Link></Button>
         <Button color="inherit" sx={{ fontWeight: 'bold' }}><Link to="/aboutus">ABOUT US</Link></Button>
-        <Button color="inherit" sx={{ fontWeight: 'bold' }}><Link to="/contact">CONTACT</Link></Button>
+        <Button color="inherit" sx={{ fontWeight: 'bold' }}><Link to="/admin">Admin</Link></Button>
       </Toolbar>
 
         </div>
