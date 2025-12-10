@@ -13,6 +13,8 @@ import React, { Suspense, useContext } from "react"
 import { LoginContext } from "./context/LoginContext"
 import Cart from "./pages/Cart"
 import Admin from "./components/Contact"
+import OrderConfirmation from "./pages/OrderConfirmation"
+import Orders from "./pages/Orders"
 
 const HomeLazy = React.lazy(()=>{
    return new Promise((resolve)=>{
@@ -45,7 +47,9 @@ function Layout(){
                 </Route>
                 <Route path="/aboutus" element={<AboutUs/>}></Route>
                 <Route path="/admin" element={<Admin/>}></Route>
-               <Route path="/cart" element={<Cart/>}></Route> 
+               <Route path="/cart" element={<Cart/>}></Route>
+               <Route path="/orders" element={<Orders/>}></Route>
+               <Route path="/order-confirmation" element={<OrderConfirmation/>}></Route>
                 <Route path="/counter" element={
                         <Counter/>
                     }></Route>

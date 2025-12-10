@@ -7,13 +7,26 @@ function Login({setLogin}){
     const{setUserLoggedin} = useContext(LoginContext)
     const [email,setEmail]=useState()
     const [password,setPassword]=useState()
-    function handleLogin(){
+    async function handleLogin(){
+
+       let apiAddress = import.meta.env.VITE_API_URL
         // send to backend
-        if(email=="admin" && password=="admin"){
-            setUserLoggedin(true)
-            localStorage.setItem("isLoggedin",true)
+        const response = await fetch( `${apiAddress}/users/login`,{
+            method:"POST",
+            body:JSON.stringify({username:email,password}),
+            headers:{
+                "Content-Type":"application/json"
+    }
+        })
+
+        if(response.status==403){
+            alert("wrong creds")
         }else{
-            alert("wrong credentials")
+            const token = await response.text()
+            localStorage.setItem("token",token)
+            localStorage.setItem("username",email)
+            localStorage.setItem("isLoggedin",true)
+            setUserLoggedin(true)
         }
         
     }

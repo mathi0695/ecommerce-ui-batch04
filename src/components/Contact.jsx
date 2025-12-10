@@ -23,7 +23,7 @@ function Admin() {
     method:"POST",
     body:JSON.stringify(formData),
     headers:{
-        "authroization":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6Ik1hdGhpYXJhc2FuIFNhbmthcmFtb29ydGh5Iiwicm9sZSI6InNlbGxlciIsImlhdCI6MTc2NDE2NTEzOCwiZXhwIjoxNzY0MTY4NzM4fQ.259XQ-i21a9PrhR_4hbo4N7O6_DaXYtIuF4yppRDlTs",
+        "authroization":localStorage.getItem("token"),
         "Content-Type":"application/json"
     }})
 
